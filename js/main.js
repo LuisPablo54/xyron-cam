@@ -70,6 +70,22 @@ function setupHeroVideo() {
   }, { threshold: 0.25 }).observe(video);
 }
 
+// Video del modelo: en loop y siempre sin sonido. Solo se descarga y reproduce cerca de la pantalla.
+function setupModelVideo() {
+  const video = document.getElementById('modelVideo');
+  if (!video) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    video.removeAttribute('autoplay');
+    video.pause();
+    video.controls = true;
+    return;
+  }
+  new IntersectionObserver((entries) => {
+    if (entries[entries.length - 1].isIntersecting) video.play().catch(() => {});
+    else video.pause();
+  }, { threshold: 0.1 }).observe(video);
+}
+
 function setupVideos() {
   const videos = [...document.querySelectorAll('.vid video')];
   videos.forEach((video) => video.addEventListener('play', () => {
@@ -97,5 +113,6 @@ function setupLazyModules() {
 renderAccordions();
 setupTabs();
 setupHeroVideo();
+setupModelVideo();
 setupVideos();
 setupLazyModules();

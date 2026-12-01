@@ -171,6 +171,8 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink)}
 
 /* tecnología */
 .tech{background:var(--night);color:#fff;border-top-color:var(--night)}
+.loop{background:var(--night);line-height:0;padding:0 var(--gut) clamp(40px,5vw,80px)}
+.loop video{display:block;width:100%;max-width:820px;height:auto;max-height:70svh;object-fit:contain;margin:0 auto;background:var(--night)}
 .tech .lead{color:var(--night-soft)}
 .tech .kicker{color:#7E858B}
 .pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,4vw,56px);border-top:1px solid #3A3F43}
